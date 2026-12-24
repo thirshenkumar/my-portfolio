@@ -1,7 +1,24 @@
 <head>
     <title>Thirshen's Portfolio</title>
 
-    <style>
+<style>
+    .light-mode {
+    background: #f1f5f9;
+    color: #101827;
+}
+
+.light-mode p {
+    color: #333333;
+}
+
+#modeBtn {
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    background: #00e6b8;
+    border: none;
+    font-weight: bold;
+}
         .explore-btn {
     display: inline-block;
     background-color: #00e6b8;
@@ -112,11 +129,30 @@ footer {
     background-color: #1e293b;
     border-radius: 15px;
 }
+.project-card {
+    background-color: #263449;
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 15px;
+    max-width: 600px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-card h3 {
+    color: #00e6b8;
+}
     </style>
  
 </head>
 
 <body>
+    <button onclick="changeMode()" id="modeBtn">
+    Change Theme
+</button>
     
 
   <nav>
@@ -127,6 +163,7 @@ footer {
 </nav> 
 
     <h1>WELCOME TO MY WEBSITE</h1>
+    <p id="typing"></p>
     <a href="#about" class="explore-btn">
     Explore My Portfolio →
 </a>
@@ -144,6 +181,35 @@ footer {
     <p>Diploma in Information Technology</p>
     <p>© 2026 All Rights Reserved</p>
 </footer>
+<script>
+
+function changeMode() {
+
+    document.body.classList.toggle("light-mode");
+
+}
+
+</script>
+<button onclick="window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+})">
+    ↑ Back to Top
+</button>
+<script>
+const text = "I'm Thirshen Kumar, an IT Student.";
+let index = 0;
+
+function typeEffect() {
+    if (index < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, 80);
+    }
+}
+
+typeEffect();
+</script>
 </body>
 </html>
 
@@ -181,6 +247,37 @@ I enjoy learning about computers, programming and technology.
 <hr>
 
 <h2 id="education">MY EDUCATION</h2>
+<hr>
+
+<section id="projects">
+
+    <h2>MY PROJECTS</h2>
+
+    <div class="project-card">
+        <h3>Personal Portfolio Website</h3>
+        <p>
+            Created my own personal website using HTML and CSS.
+            It introduces my background, education and skills.
+        </p>
+    </div>
+
+    <div class="project-card">
+        <h3>Programming Fundamentals</h3>
+        <p>
+            Practised basic programming concepts such as
+            variables, conditions and loops.
+        </p>
+    </div>
+
+    <div class="project-card">
+        <h3>Database Fundamentals</h3>
+        <p>
+            Learned about database concepts, SQL queries
+            and database management.
+        </p>
+    </div>
+
+</section>
 
 <p>Diploma in Information Technology</p>
 <p>Currently studying</p>
